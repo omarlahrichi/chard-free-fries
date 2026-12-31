@@ -11,15 +11,15 @@
 <meta property="og:site_name" content="Char'd">
 <meta property="og:title" content="Free Duck Fat Fries at Char'd Pike &amp; Rose">
 <meta property="og:description" content="Duck Fat Fries ($6.99), free with any burger at Char'd Pike &amp; Rose. We text you the code. Limited time only.">
-<meta property="og:url" content="https://chardeats.com/freefries/index.html">
-<meta property="og:image" content="https://chardeats.com/freefries/og.jpg">
+<meta property="og:url" content="https://chardeats.com/freefriespromo/">
+<meta property="og:image" content="https://chardeats.com/freefriespromo/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Fries on us: free Duck Fat Fries at Char'd">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Free Duck Fat Fries at Char'd Pike &amp; Rose">
 <meta name="twitter:description" content="Duck Fat Fries ($6.99), free with any burger at Char'd Pike &amp; Rose. We text you the code. Limited time only.">
-<meta name="twitter:image" content="https://chardeats.com/freefries/og.jpg">
+<meta name="twitter:image" content="https://chardeats.com/freefriespromo/og.jpg">
 <link rel="icon" href="favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -92,6 +92,10 @@ input:focus-visible,.button:focus-visible{outline:3px solid #F8CC1C;outline-offs
  @keyframes rise{from{opacity:0;transform:translate3d(0,8px,0)}}
  @keyframes draw{from{stroke-dashoffset:100;opacity:0}1%{opacity:1}}
 }
+body{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+.page{flex:1 0 auto}
+.legal{display:flex;justify-content:center;gap:18px;padding:14px 24px calc(14px + env(safe-area-inset-bottom,0px));font-size:11px;line-height:16px}
+.legal a{color:#A9A39A;text-decoration:underline;text-underline-offset:2px}
 </style>
 <!-- Meta Pixel -->
 <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1498100435782128');fbq('track','PageView');</script>
@@ -129,6 +133,7 @@ input:focus-visible,.button:focus-visible{outline:3px solid #F8CC1C;outline-offs
     </form>
   </section>
 </main>
+<footer class="legal"><a href="/privacy-policy.html">Privacy Policy</a><a href="/privacy-policy.html#sms-terms">SMS Terms</a></footer>
 <script>
 (function(){
 // The one address the form posts to.
@@ -149,15 +154,18 @@ f.addEventListener('submit',function(e){
  b.disabled=true;label.textContent='Sending...';fail('');
  var c=window.AbortController?new AbortController():null,t=setTimeout(function(){if(c)c.abort()},15000);
  fetch(SIGNUP_URL,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body),signal:c?c.signal:undefined})
- .then(function(r){if(!r.ok)throw new Error(r.status);
+ .then(function(r){return r.json().then(function(data){
+  var again=r.status===409&&data.error==='already';
+  if(!again&&(!r.ok||!data.ok))throw new Error(r.status);
+  if(!again&&window.fbq)fbq('track','Lead');
   var box=document.getElementById('formbox'),done=document.createElement('div');
   var h=box.offsetHeight-parseFloat(getComputedStyle(box).paddingTop)-parseFloat(getComputedStyle(box).paddingBottom);
   done.className='thanks';done.tabIndex=-1;done.setAttribute('role','status');done.style.minHeight=h+'px';
   if(document.activeElement)document.activeElement.blur();
-  done.innerHTML="<svg class='check' viewBox='0 0 64 64' aria-hidden='true'><circle cx='32' cy='32' r='30' pathLength='100' transform='rotate(-90 32 32)'/><path d='M20 33l8.5 8.5L45 24.5' pathLength='100'/></svg><strong class='cond'>You're in.</strong><p>Your code is on its way by text. Show it at the kiosk when you order.</p>"+"<a class='button' id='rewards' href='rewards/index.html"+location.search.replace(/'/g,'%27')+"'>Join Char'd Rewards</a>";
+  done.innerHTML="<svg class='check' viewBox='0 0 64 64' aria-hidden='true'><circle cx='32' cy='32' r='30' pathLength='100' transform='rotate(-90 32 32)'/><path d='M20 33l8.5 8.5L45 24.5' pathLength='100'/></svg><strong class='cond'>"+(again?"Already signed up.":"You're in.")+"</strong><p>"+(again?"This number is already on the list. Check your texts for your code.":"Your code is on its way by text. Show it at the kiosk when you order.")+"</p>"+"<a class='button' id='rewards' href='rewards/index.html"+location.search.replace(/'/g,'%27')+"'>Join Char'd Rewards</a>";
   f.classList.add('out');
   var still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  setTimeout(function(){box.replaceChild(done,f);done.focus({preventScroll:true});setTimeout(function(){var r=done.querySelector('#rewards').getBoundingClientRect();if(r.bottom>window.innerHeight||done.getBoundingClientRect().top<0)done.querySelector('#rewards').scrollIntoView({block:r.bottom>window.innerHeight?'end':'center',behavior:still?'auto':'smooth'})},still?0:600)},still?0:170)})
+  setTimeout(function(){box.replaceChild(done,f);done.focus({preventScroll:true});setTimeout(function(){var r=done.querySelector('#rewards').getBoundingClientRect();if(r.bottom>window.innerHeight||done.getBoundingClientRect().top<0)done.querySelector('#rewards').scrollIntoView({block:r.bottom>window.innerHeight?'end':'center',behavior:still?'auto':'smooth'})},still?0:600)},still?0:170)})})
  .catch(function(){b.disabled=false;label.textContent='Claim my free fries';fail("That didn't go through. Check your connection and try again.")})
  .then(function(){clearTimeout(t)});
 });
